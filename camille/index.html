@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Pour ma chérie 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Page d'accueil -->
+  <div class="container" id="startText">
+    <h1>Salut ma chérie 💕</h1>
+    <p>✨ C'est tout mon amour ✨</p>
+    <p>✨ Clique ici babe !! ✨</p>
+  </div>
+
+  <!-- Question -->
+  <div class="question-container" id="questionContainer">
+    <p>Tu veux être ma femme ? 💖</p>
+    <label class="option"><input type="radio" name="reponse" value="oui"> Oui</label>
+    <label class="option"><input type="radio" name="reponse" value="non"> Non</label>
+    <button id="submitAnswer">Envoyer</button>
+  </div>
+
+  <!-- Message OUI -->
+  <div id="merciMessage" class="center-message">
+    Merci, je t'aime 💖
+  </div>
+
+  <!-- Cadeau -->
+  <div id="giftBox" style="display:none; position:absolute;">
+    <img src="19 nov. 2025, 14_29_51.png" style="width:180px;">
+  </div>
+
+  <!-- Message NON -->
+  <div id="nonMessage" class="center-message">
+    Dommage 😢 <br>
+    <img src="sad.gif" style="width:150px;">
+    <img src="mocha-cry.gif" style="width:150px;">
+  </div>
+
+  <!-- Bouton Réessayer -->
+  <button id="retryButton">Réessayer</button>
+
+  <!-- Musiques -->
+  <audio id="musicOui" src="Vendredi sur Mer - Écoute chérie.mp3"></audio>
+  <audio id="musicNon" src="Cry - Cigarettes After Sex.mp3"></audio>
+
+  <!-- Volume slider -->
+  <div id="volumeControl">
+    <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.1">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

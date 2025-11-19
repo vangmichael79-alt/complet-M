@@ -1,0 +1,97 @@
+/* Corps de la page */
+body {
+  background: #ffd6e7; /* fond rose clair */
+  color: white; 
+  font-family: Arial, sans-serif; 
+  overflow: hidden; 
+  margin: 0;
+  text-align: center; /* centrer horizontal texte */
+}
+
+/* Texte avec effet néon */
+h1, p, label, button {
+  text-shadow: 0 0 8px #ff4d88, 0 0 12px #ff2d75;
+  font-weight: bold;
+  color: white;
+}
+
+/* Centrer tous les containers */
+.container, .question-container, .center-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* centre horizontal */
+  justify-content: center; /* centre vertical */
+  height: 100vh; /* plein écran */
+  margin: 0;
+}
+
+/* Conteneur accueil */
+.container {
+  cursor: pointer; /* curseur main sur accueil */
+}
+
+/* Question container */
+.question-container {
+  display: none; /* caché au départ */
+  font-size: 2rem; /* texte plus grand */
+  cursor: default; /* curseur normal */
+}
+
+/* Options de réponse */
+.option {
+  display: block;
+  margin: 15px;
+  font-size: 2rem; /* texte plus grand */
+}
+
+/* Bouton envoyer */
+button {
+  margin-top: 20px;
+  padding: 15px 35px; /* bouton plus grand */
+  font-size: 1.8rem; /* texte plus grand */
+  background: #ff4d88;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer; /* curseur sur bouton */
+}
+
+/* Messages centrés */
+.center-message {
+  display: none; /* caché au départ */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2.8rem; /* texte plus grand */
+  text-align: center; /* multi-lignes centrées */
+  text-shadow: 0px 0px 15px #ff2d75;
+  cursor: default;
+}
+
+/* Cœurs */
+.heart {
+  position: fixed;
+  top: -20px;
+  font-size: 2rem;
+  animation: fall 2.6s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+/* Slider volume bas droite */
+#volumeControl {
+  display: none; /* s'affiche quand musique démarre */
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: white;
+  padding: 10px;
+  border-radius: 15px;
+  box-shadow: 0 0 10px #ff6fa5;
+}

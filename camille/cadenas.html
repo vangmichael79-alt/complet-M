@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"> <!-- encodage UTF-8 -->
+  <title>Cadenas 💖</title> <!-- titre -->
+  <style>
+    /* ----------------------------
+       Style général de la page
+    ---------------------------- */
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #ffd6e7; /* fond rose clair */
+      display: flex;
+      justify-content: center;
+      align-items: center; /* centrer verticalement */
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      color: white;
+    }
+
+    /* ----------------------------
+       Container du cadenas horizontal
+    ---------------------------- */
+    #lockContainer {
+      display: flex;
+      gap: 15px; /* espace entre chiffres */
+      align-items: center;
+      background: #ff4d88; /* fond du cadenas */
+      padding: 20px 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px #ff2d75;
+    }
+
+    /* ----------------------------
+       Container d'un chiffre
+    ---------------------------- */
+    .digitContainer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ----------------------------
+       Chiffres
+    ---------------------------- */
+    .digitContainer div {
+      font-size: 3rem; /* chiffre plus visible */
+      margin: 5px 0;
+    }
+
+    /* ----------------------------
+       Boutons ↑↓
+    ---------------------------- */
+    .digitContainer button {
+      width: 50px;
+      height: 40px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      border-radius: 8px;
+      border: none;
+      background: #fff;
+      color: #ff4d88;
+      font-weight: bold;
+    }
+
+    /* ----------------------------
+       Bouton Valider
+    ---------------------------- */
+    #validateBtn {
+      margin-left: 20px;
+      padding: 10px 25px;
+      font-size: 1.5rem;
+      background: #fff;
+      color: #ff4d88;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* ----------------------------
+       Message d'erreur
+    ---------------------------- */
+    #status {
+      margin-top: 15px;
+      font-size: 1.3rem;
+      color: red;
+      height: 30px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Container du cadenas -->
+  <div id="lockContainer"></div>
+
+  <script>
+    // ----------------------------
+    // Combinaison actuelle et code correct
+    // ----------------------------
+    let currentCombination = [0,0,0,0]; // chiffres initiaux
+    const correctCombination = [2,1,0,5]; // changer ici le code correct
+
+    // ----------------------------
+    // Container du cadenas
+    // ----------------------------
+    const lockContainer = document.getElementById("lockContainer");
+
+    // ----------------------------
+    // Créer les 4 chiffres avec flèches
+    // ----------------------------
+    for (let i = 0; i < 4; i++) {
+      const digitContainer = document.createElement("div"); // container d'un chiffre
+      digitContainer.className = "digitContainer";
+
+      // bouton ↑
+      const up = document.createElement("button");
+      up.textContent = "↑";
+      up.onclick = () => {
+        currentCombination[i] = (currentCombination[i]+1)%10; // incrémenter chiffre
+        digit.textContent = currentCombination[i]; // mettre à jour affichage
+      };
+      digitContainer.appendChild(up);
+
+      // chiffre
+      const digit = document.createElement("div");
+      digit.textContent = currentCombination[i];
+      digitContainer.appendChild(digit);
+
+      // bouton ↓
+      const down = document.createElement("button");
+      down.textContent = "↓";
+      down.onclick = () => {
+        currentCombination[i] = (currentCombination[i]+9)%10; // décrémenter chiffre
+        digit.textContent = currentCombination[i]; // mettre à jour affichage
+      };
+      digitContainer.appendChild(down);
+
+      lockContainer.appendChild(digitContainer); // ajouter au lockContainer
+    }
+
+    // ----------------------------
+    // Bouton Valider
+    // ----------------------------
+    const validateBtn = document.createElement("button");
+    validateBtn.id = "validateBtn";
+    validateBtn.textContent = "Valider";
+    validateBtn.onclick = checkCombination; // associer fonction
+    lockContainer.appendChild(validateBtn);
+
+    // ----------------------------
+    // Message d'erreur
+    // ----------------------------
+    const statusElement = document.createElement("div");
+    statusElement.id = "status";
+    lockContainer.appendChild(statusElement);
+
+    // ----------------------------
+    // Fonction de validation
+    // ----------------------------
+    function checkCombination() {
+      if(currentCombination.join('') === correctCombination.join('')) {
+        // ----------------------------
+        // Code correct
+        // ----------------------------
+        statusElement.textContent = "Code correct ! 🔓";
+        statusElement.style.color = "#fff";
+
+        // animation simple d'ouverture
+        lockContainer.style.transition = "transform 1s ease, opacity 1s ease";
+        lockContainer.style.transform += " rotateX(90deg)";
+        lockContainer.style.opacity = 0;
+
+        // redirection vers la page du grand cœur
+        setTimeout(() => {
+          window.location.href = "grand_coeur.html";
+        }, 1000);
+      } else {
+        // ----------------------------
+        // Code incorrect
+        // ----------------------------
+        statusElement.textContent = "Le code n'est pas bon";
+        statusElement.style.color = "red";
+        setTimeout(() => { statusElement.textContent = ""; }, 2500); // disparait après 2.5s
+      }
+    }
+  </script>
+</body>
+</html>
